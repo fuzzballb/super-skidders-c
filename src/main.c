@@ -115,6 +115,7 @@ static void load_step(void) {
 }
 
 // ── keys
+static void set_fullscreen(bool on);
 static void cycle_camera(void) { char b[40]; if (gameState != S_RACING) return; camMode = (camMode + 1) % 3; prefs_save(); view_cut(); sprintf(b, "Camera: %s", CAMS[camMode]); toast(b, 1500); }
 static void ui_key(int k);
 static void menu_pick(void) {
@@ -128,8 +129,9 @@ static void menu_pick(void) {
     case 5: opt.caravans = !opt.caravans; prefs_save(); for (int i = 0; i < nAi; i++) hitch_up(&ai[i], &vans[i + 1]); view_race_cars(); break;
     case 6: gameState = S_HOWTO; break;
     case 7: qPref = qPref + 1 >= COUNT(QUALITY) ? -1 : qPref + 1; set_quality(qPref < 0 ? autoStart : qPref); apply_aniso(); perf.t = perf.n = 0; prefs_save(); break;
-    case 8: toggle_sound(); break;
-    case 9: running = false; break;
+    case 8: set_fullscreen(!fullscreen); prefs_save(); break;
+    case 9: toggle_sound(); break;
+    case 10: running = false; break;
     }
     if (gameState == S_CARSEL) snd_silence();
 }

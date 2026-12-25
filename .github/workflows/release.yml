@@ -27,6 +27,6 @@ jobs:
 
           Download the zip below, unpack it and open `SuperSkidders.exe`. Keep `skidders.dat` next to it. `SuperSkidders-Intel.exe` is the same game on the graphics chip Windows normally picks.
 
-          F11 switches full screen. The track editor, home-made tracks and your own car files are only in the web version.
+          Full screen can be switched in the menu or with F11. The track editor, home-made tracks and your own car files are only in the web version.
           END
           gh release create "v$V" "$D-windows.zip" --target "$GITHUB_SHA" --title "Super Skidders $V" --notes-file notes.md

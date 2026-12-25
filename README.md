@@ -6,7 +6,7 @@ The same game as the [web version](https://github.com/fuzzballb/super-skidders-3
 - `build\SuperSkidders-Intel.exe` uses the chip Windows normally picks.
 - `build\skidders.dat` has to sit next to them: all models, textures, tracks and shaders.
 
-F11 or Alt+Enter switches full screen. Settings and records are kept in `%APPDATA%\SuperSkidders`, and so is `log.txt`.
+Full screen can be switched in the menu, or with F11 or Alt+Enter. Settings and records are kept in `%APPDATA%\SuperSkidders`, and so is `log.txt`.
 
 `build.cmd` builds both programs with Visual Studio 2022. After changing the web game's looks or tracks, make the data file again:
 

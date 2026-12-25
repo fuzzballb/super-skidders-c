@@ -228,15 +228,18 @@ static double hint(double x, double y, int n, const char *const *k) {
     }
     return x;
 }
+static bool fullscreen;
+// long lists move closer together when the window is low
+static double row_h(int n) { return MINV(2.05 * EM * 1.64, (winH * 0.94 - 7.45 * EM) / n); }
 // a column of choices; returns its height
 static double list(double x, double y, const char *const *t, const char *const *val, int n, int sel, int key) {
-    double s = 2.05 * EM, h = s * 1.64;
+    double s = 2.05 * EM, h = row_h(n), top = (h - s) / 2 - 0.02 * s;
     for (int i = 0; i < n; i++) {
         double w = MAXV(textw(F7, s, t[i]) + (val && val[i] ? 0.7 * 0.56 * s + textw(F5, 0.56 * s, val[i]) : 0) + 1.8 * s, 9.4 * s), a = x - 0.7 * s;
         if (i == sel) skewed(a, y, w, h, 14, rgba(RED, 1));
         u32 c = i == sel ? rgba(0xffffff, 1) : DIM;
-        double q = text(F7, s, x, y + 0.3 * s, s, t[i], c);
-        if (val && val[i]) text(F5, 0.56 * s, x + q + 0.4 * s, y + 0.45 * s, s, val[i], fadec(c, 0.8));
+        double q = text(F7, s, x, y + top, s, t[i], c);
+        if (val && val[i]) text(F5, 0.56 * s, x + q + 0.4 * s, y + top + 0.15 * s, s, val[i], fadec(c, 0.8));
         hot(a, y, w, h, key, i);
         y += h;
     }
@@ -255,11 +258,11 @@ static u32 color_of(const char *n) { if (!strcmp(n, "Player")) return carTypes[u
 // menu contents
 static int menu_items(const char **t, const char **v) {
     static char gfx[40];
-    static const char *A[] = { "Quick race", "Championship", "Random track", "Difficulty", "Weapons", "Caravans", "How to play", "Graphics", "Sound", "Quit" };
+    static const char *A[] = { "Quick race", "Championship", "Random track", "Difficulty", "Weapons", "Caravans", "How to play", "Graphics", "Full screen", "Sound", "Quit" };
     memcpy((void *)t, A, sizeof A);
-    memset((void *)v, 0, 10 * sizeof *v);
+    memset((void *)v, 0, sizeof A);
     if (qPref < 0) sprintf(gfx, "Auto (%s)", Q->name); else strcpy(gfx, Q->name);
-    v[3] = DIFF[opt.diff].name; v[4] = opt.weapons ? "On" : "Off"; v[5] = opt.caravans ? "On" : "Off"; v[7] = gfx; v[8] = sound_on ? "On" : "Off";
+    v[3] = DIFF[opt.diff].name; v[4] = opt.weapons ? "On" : "Off"; v[5] = opt.caravans ? "On" : "Off"; v[7] = gfx; v[8] = fullscreen ? "On" : "Off"; v[9] = sound_on ? "On" : "Off";
     return COUNT(A);
 }
 static struct { const char *label; double f; } loading = { "Starting", 0 };
@@ -314,7 +317,7 @@ static void draw_menus(void) {
         const char *t[12], *v[12];
         int n = menu_items(t, v);
         wall();
-        y = H / 2 - (3.1 * EM + 1.3 * EM + n * 2.05 * 1.64 * EM + 3.05 * EM) / 2;
+        y = H / 2 - (3.1 * EM + 1.3 * EM + n * row_h(n) + 3.05 * EM) / 2;
         text(F7, 3.1 * EM, L, y, 3.1 * EM, "Super Skidders", rgba(PAINT, 1));
         y += 4.4 * EM;
         y += list(L, y, t, v, n, ui.idx, K_ENTER);
