@@ -1,0 +1,4 @@
+build/*
+!build/SuperSkidders.exe
+!build/SuperSkidders-Intel.exe
+!build/skidders.dat
