@@ -1,6 +1,6 @@
 # Super Skidders, the native version
 
-The same game as the [web version](https://github.com/fuzzballb/super-skidders-3d), as a Windows program written in C with OpenGL. To play, download this repository (Code, Download ZIP), unpack it and open `build\SuperSkidders.exe`.
+The same game as the [web version](https://github.com/fuzzballb/super-skidders-3d), as a Windows program written in C with OpenGL. To play, download the zip from Releases, unpack it and open `SuperSkidders.exe`.
 
 - `build\SuperSkidders.exe` asks Windows for the fast (NVIDIA or AMD) graphics chip.
 - `build\SuperSkidders-Intel.exe` uses the chip Windows normally picks.
@@ -11,6 +11,8 @@ F11 or Alt+Enter switches full screen. Settings and records are kept in `%APPDAT
 `build.cmd` builds both programs with Visual Studio 2022. After changing the web game's looks or tracks, make the data file again:
 
     node tools/export.js <web game folder> build/skidders.dat
+
+To publish a new release, commit the new programs together with a higher number in `VERSION`.
 
 Not in this version: the track editor, home-made tracks, and dropping in your own car files.
 

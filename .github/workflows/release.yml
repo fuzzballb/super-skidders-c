@@ -1,0 +1,32 @@
+# Makes a release with a ready-to-play zip whenever the number in VERSION changes
+name: Release
+on:
+  push:
+    branches: [main]
+    paths: [VERSION]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Zip the game and publish it
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          V=$(tr -d '[:space:]' < VERSION)
+          D=SuperSkidders-$V
+          mkdir "$D"
+          cp build/SuperSkidders.exe build/SuperSkidders-Intel.exe build/skidders.dat README.md "$D"
+          cp -r licenses "$D"
+          zip -r "$D-windows.zip" "$D"
+          cat > notes.md <<'END'
+          Super Skidders as a Windows program, no browser needed.
+
+          Download the zip below, unpack it and open `SuperSkidders.exe`. Keep `skidders.dat` next to it. `SuperSkidders-Intel.exe` is the same game on the graphics chip Windows normally picks.
+
+          F11 switches full screen. The track editor, home-made tracks and your own car files are only in the web version.
+          END
+          gh release create "v$V" "$D-windows.zip" --target "$GITHUB_SHA" --title "Super Skidders $V" --notes-file notes.md
